@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Bay — Spot the Difference</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="topbar">
+  <div id="brand">
+    <span id="brand-lantern" aria-hidden="true"></span>
+    <div>
+      <h1>Lantern Bay</h1>
+      <p id="tagline">Two pictures. One bay. A handful of lies.</p>
+    </div>
+  </div>
+  <div id="hud">
+    <div class="hud-box"><span class="hud-label">Level</span><span id="hud-level">1 / 6</span></div>
+    <div class="hud-box"><span class="hud-label">Remaining</span><span id="hud-remaining">5</span></div>
+    <div class="hud-box"><span class="hud-label">Time</span><span id="hud-time">2:00</span></div>
+    <div class="hud-box"><span class="hud-label">Score</span><span id="hud-score">0</span></div>
+    <div class="hud-box"><span class="hud-label">Streak</span><span id="hud-streak">×1</span></div>
+  </div>
+</header>
+
+<main id="stage">
+  <div id="scene-bar">
+    <h2 id="scene-name">Dawn Harbor</h2>
+    <p id="scene-blurb"></p>
+    <div id="found-pips" aria-label="Differences found"></div>
+  </div>
+
+  <div id="panels">
+    <figure class="panel-wrap">
+      <canvas id="panel-left" width="560" height="420"></canvas>
+      <figcaption>Original</figcaption>
+    </figure>
+    <figure class="panel-wrap">
+      <canvas id="panel-right" width="560" height="420"></canvas>
+      <figcaption>Spot the lies</figcaption>
+    </figure>
+  </div>
+
+  <div id="controls">
+    <button id="btn-hint" type="button">Hint (<span id="hint-count">3</span>)</button>
+    <button id="btn-restart" type="button">Restart level</button>
+    <button id="btn-sound" type="button" aria-pressed="true">Sound on</button>
+    <nav id="level-picker" aria-label="Choose level"></nav>
+  </div>
+
+  <p id="message" role="status"></p>
+  <p id="keys-help">Mouse: click either picture. Keyboard: arrow keys move the ring, Enter marks a find, H spends a hint.</p>
+</main>
+
+<div id="overlay" hidden>
+  <div id="overlay-card">
+    <h2 id="overlay-title">Level clear</h2>
+    <p id="overlay-stars" aria-label="Star rating"></p>
+    <p id="overlay-detail"></p>
+    <div id="overlay-actions">
+      <button id="btn-next" type="button">Next scene</button>
+      <button id="btn-replay" type="button">Replay</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
